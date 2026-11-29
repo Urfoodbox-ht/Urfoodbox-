@@ -8,6 +8,9 @@ export default function nextConfig(phase: string): NextConfig {
   return {
     ...(isDevServer ? { distDir: '.next-dev' } : {}),
     ...(isVercel || isDevServer ? {} : { output: 'standalone' as const }),
+    experimental: {
+      turbopackFileSystemCacheForDev: false,
+    },
     images: {
       unoptimized: true,
     },

@@ -12,6 +12,15 @@ const port =
 const standaloneServer = path.resolve(process.cwd(), '.next', 'standalone', 'server.js');
 const useStandalone = mode === 'start' && fs.existsSync(standaloneServer);
 
+if (mode === 'dev') {
+  const devCacheDir = path.resolve(process.cwd(), '.next-dev', 'dev', 'cache');
+  try {
+    fs.rmSync(devCacheDir, { recursive: true, force: true });
+  } catch {
+    // ignore cleanup errors
+  }
+}
+
 const cmd = useStandalone
   ? process.execPath
   : path.resolve(process.cwd(), 'node_modules', '.bin', 'next');

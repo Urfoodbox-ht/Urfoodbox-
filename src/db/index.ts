@@ -36,7 +36,6 @@ export function resolvePostgresUrl(): string | null {
     process.env.POSTGRES_PRISMA_URL,
     process.env.POSTGRES_URL_NON_POOLING,
     process.env.NEON_DATABASE_URL,
-    process.env.SUPABASE_DB_URL,
   ];
   for (const candidate of candidates) {
     const cleaned = cleanEnvConnectionValue(candidate);

@@ -24,7 +24,6 @@ const databaseUrl = [
   process.env.POSTGRES_PRISMA_URL,
   process.env.POSTGRES_URL_NON_POOLING,
   process.env.NEON_DATABASE_URL,
-  process.env.SUPABASE_DB_URL,
 ]
   .map(cleanEnvConnectionValue)
   .find((v): v is string => Boolean(v && (v.startsWith('postgres://') || v.startsWith('postgresql://'))));
