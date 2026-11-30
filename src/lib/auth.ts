@@ -107,6 +107,8 @@ export function parseCookies(cookieHeader: string | null): Record<string, string
 export function isHttpsRequest(request: Request): boolean {
   const forwardedProto = request.headers.get('x-forwarded-proto');
   if (forwardedProto) return forwardedProto.split(',')[0].trim() === 'https';
+  const cfVisitor = request.headers.get('cf-visitor');
+  if (cfVisitor && cfVisitor.includes('"https"')) return true;
   return request.url.startsWith('https://') || process.env.VERCEL === '1';
 }
 
@@ -117,7 +119,8 @@ export function isCrossSiteRequest(request: Request): boolean {
     return true;
   }
   const origin = request.headers.get('origin');
-  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
+  const rawHost = request.headers.get('x-forwarded-host') || request.headers.get('host');
+  const host = rawHost ? rawHost.split(',')[0].trim() : null;
   if (origin && host) {
     try {
       return new URL(origin).host !== host;

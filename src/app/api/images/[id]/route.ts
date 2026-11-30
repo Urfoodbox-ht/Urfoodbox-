@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getImageById } from '../../../../db/queries.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(
@@ -24,6 +25,8 @@ export async function GET(
         'Content-Type': img.mimeType,
         'Content-Length': String(buffer.length),
         'Cache-Control': 'public, max-age=3600',
+        'CDN-Cache-Control': 'public, max-age=3600',
+        'Cloudflare-CDN-Cache-Control': 'public, max-age=3600',
       },
     });
   } catch (error: any) {

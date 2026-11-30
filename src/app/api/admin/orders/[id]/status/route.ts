@@ -4,6 +4,7 @@ import { db } from '../../../../../../db/index.ts';
 import { orders } from '../../../../../../db/schema.ts';
 import { getAuthenticatedAdmin } from '../../../../../../lib/auth.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const ALLOWED_ORDER_STATUSES = [

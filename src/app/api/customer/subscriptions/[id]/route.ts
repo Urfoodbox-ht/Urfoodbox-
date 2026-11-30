@@ -5,6 +5,7 @@ import { getOrCreateCustomerAccount } from '../../../../../db/queries.ts';
 import { subscriptionRecords } from '../../../../../db/schema.ts';
 import { getAuthenticatedFirebaseUser } from '../../../../../lib/auth.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function PATCH(

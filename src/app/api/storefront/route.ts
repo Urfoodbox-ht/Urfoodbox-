@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server';
 import { getStorefrontData } from '../../../db/queries.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const noStoreHeaders = {
     'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+    'CDN-Cache-Control': 'no-store',
+    'Cloudflare-CDN-Cache-Control': 'no-store',
   };
   try {
     const data = await getStorefrontData();

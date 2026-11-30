@@ -3,6 +3,7 @@ import { db } from '../../../../db/index.ts';
 import { products } from '../../../../db/schema.ts';
 import { getAuthenticatedAdmin } from '../../../../lib/auth.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 function slugify(input: string): string {

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createOrderInDb, getOrCreateCustomerAccount } from '../../../db/queries.ts';
 import { getAuthenticatedFirebaseUser } from '../../../lib/auth.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const ALLOWED_PAYMENT_METHODS = ['cash_on_delivery', 'wire', 'moncash', 'natcash'] as const;

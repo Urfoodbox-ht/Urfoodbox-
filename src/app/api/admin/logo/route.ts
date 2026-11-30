@@ -4,6 +4,7 @@ import { db } from '../../../../db/index.ts';
 import { businessSettings, productImages } from '../../../../db/schema.ts';
 import { getAuthenticatedAdmin } from '../../../../lib/auth.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const ALLOWED_IMAGE_MIME = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];

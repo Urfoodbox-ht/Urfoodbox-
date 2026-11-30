@@ -4,6 +4,7 @@ import { db } from '../../../../../db/index.ts';
 import { ensureSeeded } from '../../../../../db/queries.ts';
 import { orderItems, orders } from '../../../../../db/schema.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(

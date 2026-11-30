@@ -19,11 +19,19 @@ export default function nextConfig(phase: string): NextConfig {
     async headers() {
       return [
         {
-          source: '/api/:path*',
+          source: '/api/((?!images).*)',
           headers: [
             {
               key: 'Cache-Control',
               value: 'no-store, no-cache, must-revalidate',
+            },
+            {
+              key: 'CDN-Cache-Control',
+              value: 'no-store',
+            },
+            {
+              key: 'Cloudflare-CDN-Cache-Control',
+              value: 'no-store',
             },
           ],
         },

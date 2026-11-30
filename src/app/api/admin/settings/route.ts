@@ -5,6 +5,7 @@ import { ensureSeeded } from '../../../../db/queries.ts';
 import { businessSettings } from '../../../../db/schema.ts';
 import { getAuthenticatedAdmin } from '../../../../lib/auth.ts';
 
+export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function PUT(request: Request) {
